@@ -14,39 +14,25 @@ concurrency:
 
 jobs:
   monitor:
-    name: Scan Ticket Platforms
     runs-on: ubuntu-latest
     timeout-minutes: 8
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
-
-      - name: Install Python packages
-        run: pip install -r requirements.txt --quiet
-
-      - name: Install Playwright browser
-        run: playwright install chromium --with-deps
-
-      - name: Run ticket monitor
+      - run: pip install requests beautifulsoup4 lxml playwright
+      - run: playwright install chromium --with-deps
+      - name: Run monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python monitor.py
-
-      - name: Save alert history
+      - name: Save state
         if: always()
         run: |
-          git config user.name "Doomsday Bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "bot"
+          git config user.email "bot@github.com"
           git add seen.json
-          git diff --cached --quiet || git commit -m "update alert history [skip ci]"
+          git diff --cached --quiet || git commit -m "state [skip ci]"
           git push
