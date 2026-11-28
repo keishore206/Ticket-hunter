@@ -1,0 +1,43 @@
+{
+  "targets": [
+    {
+      "platform": "BookMyShow",
+      "url": "https://in.bookmyshow.com/explore/movies-pondicherry?cat=MT",
+      "movie": "doomsday",
+      "languages": ["Tamil", "English"],
+      "use_browser": true,
+      "wait_selector": "[data-testid='movie-card'], .card__container, [class*='movieCard'], [class*='movie-card']",
+      "booking_base": "https://in.bookmyshow.com",
+      "notes": "Confirmed URL. JS-rendered — Playwright required."
+    },
+    {
+      "platform": "District",
+      "url": "https://www.district.in/movies/puducherry-movie-tickets",
+      "movie": "doomsday",
+      "languages": ["Tamil", "English"],
+      "use_browser": true,
+      "wait_selector": "[class*='MovieCard'], [class*='movie-card'], [class*='MovieList'], .movie-title",
+      "booking_base": "https://www.district.in",
+      "notes": "Confirmed URL. React-based — Playwright required."
+    },
+    {
+      "platform": "TicketNew",
+      "url": "https://ticketnew.com/movies/puducherry",
+      "movie": "doomsday",
+      "languages": ["Tamil", "English"],
+      "use_browser": false,
+      "booking_base": "https://ticketnew.com",
+      "notes": "Confirmed URL. Plain HTML site — fast requests fetch."
+    },
+    {
+      "platform": "PVR INOX",
+      "url": "https://www.pvrcinemas.com/movies/now-showing",
+      "movie": "doomsday",
+      "languages": ["Tamil", "English"],
+      "use_browser": true,
+      "wait_selector": "[class*='movie-name'], [class*='MovieCard'], .movies-grid, [class*='filmName']",
+      "booking_base": "https://www.pvrcinemas.com",
+      "notes": "Homepage given — using now-showing page. PVR may not have Pondicherry theatre; bot will still check and skip if not found."
+    }
+  ]
+}
